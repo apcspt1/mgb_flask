@@ -18,6 +18,16 @@ Use this project to create a Flask Server.
 - `Use this as template` option is availble if you plan on making your instance of the repository.
 - `Fork` the repository if you plan to contribute though GitHub PRs.
 
+### Volunteer event signups
+
+The public `POST /api/volunteers/events` endpoint stores a volunteer's signup for one or more upcoming Community Events. After deploying this endpoint, create its table once in the configured database:
+
+```bash
+python scripts/create_volunteer_event_signups_table.py
+```
+
+The existing `POST /api/volunteers` application endpoint is unchanged. Staff can retrieve event signups with an Admin-authenticated `GET /api/volunteers/events`.
+
 ## The conventional way to get started
 
 > Quick steps that can be used with MacOS, WSL Ubuntu, or Ubuntu; this uses Python 3.9 or later as a prerequisite.
@@ -232,6 +242,10 @@ To create only the volunteer applications table after deploying the backend, run
 `python scripts/create_volunteer_table.py` from the project root on the server. It
 uses the configured database connection and is safe to rerun. Do not use `db_init.py`
 for this change; it drops all tables before rebuilding the schema.
+
+For local development, run `make` (or `make create-volunteer-table`) from the
+project root. This target creates the table in the local SQLite database, even if
+production database credentials are present in `.env`.
 
 Critically: step 5 runs `db_init.py` on production, which does a `drop_all()`. Anything
 not covered by the export/import endpoints is destroyed there and never comes back. The
